@@ -1,0 +1,27 @@
+[project]
+name = "dme"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Diyan Ivanov",email = "coldys_@hotmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+
+dependencies = [
+    "pydantic (>=2.14.4,<3.0.0)",
+    "pyyaml (>=6.0.5,<7.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)",
+    "ruff (>=0.17.8,<0.18.0)",
+    "mypy (>=2.5.0,<3.0.0)",
+    "types-pyyaml (>=6.0.12.20261226,<7.0.0.0)"
+]

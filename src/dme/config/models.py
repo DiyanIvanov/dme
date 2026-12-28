@@ -10,7 +10,7 @@ class MappingMetadata(BaseModel):
 class FieldMapping(BaseModel):
     source: Optional[str] = None
     target: str
-    constant: Optional[str] = None
+    constant: Optional[Any] = None
     default: Optional[Any] = None
     transformations: list[str] = Field(default_factory=list)
 

@@ -10,9 +10,9 @@ class MappingMetadata(BaseModel):
 class FieldMapping(BaseModel):
     source: str
     target: str
-    constant: Optional[str]
-    default: Optional[str]
-    transformations: Optional[List[str]]
+    constant: Optional[str] = None
+    default: Optional[str] = None
+    transformations: Optional[List[str]] = None
 
 
 class MappingConfig(BaseModel):

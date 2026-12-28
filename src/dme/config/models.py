@@ -1,5 +1,5 @@
-from pydantic import BaseModel
-from typing import List, Optional
+from pydantic import BaseModel, Field
+from typing import Optional, Any
 
 
 class MappingMetadata(BaseModel):
@@ -8,13 +8,13 @@ class MappingMetadata(BaseModel):
 
 
 class FieldMapping(BaseModel):
-    source: str
+    source: Optional[str] = None
     target: str
     constant: Optional[str] = None
-    default: Optional[str] = None
-    transformations: Optional[List[str]] = None
+    default: Optional[Any] = None
+    transformations: list[str] = Field(default_factory=list)
 
 
 class MappingConfig(BaseModel):
     metadata: MappingMetadata
-    fields: List[FieldMapping]
+    fields: list[FieldMapping]

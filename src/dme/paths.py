@@ -1,5 +1,24 @@
-from textwrap import indent
 from typing import Any
+
+
+def split_path(path:str) -> list[str]:
+    """
+    Split and validate a path into a list of elements using dot notation.
+
+    Args:
+        path (str): The path to split.
+
+    Returns:
+        list[str]: The list of elements split into a list of elements.
+
+    Raises:
+        ValueError: If the path is empty or contains empty segments.
+    """
+    output = path.split(".")
+
+    if not all(output):
+        raise ValueError(f"Invalid path: '{path}'")
+    return output
 
 
 def resolve_path(data: dict[str, Any], path: str) -> Any:
@@ -12,10 +31,7 @@ def resolve_path(data: dict[str, Any], path: str) -> Any:
     Returns:
         Any: The resolved value.
     """
-    keys = path.split(".")
-
-    if not all(keys):
-        raise ValueError(f"Invalid path: '{path}'")
+    keys = split_path(path)
 
     result = data
     for key in keys:
@@ -42,10 +58,7 @@ def set_path(data: dict[str, Any], path: str, value: Any) -> None:
     Returns:
         None
     """
-    keys = path.split(".")
-
-    if not all(keys):
-        raise ValueError(f"Invalid path: '{path}'")
+    keys = split_path(path)
 
     current = data
     last_key = keys[-1]

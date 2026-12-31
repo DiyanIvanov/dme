@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 from dme.transformations.functions import *
 
-class TestStringTransformations:
+class TestTransformations:
 
     @pytest.mark.parametrize(
         "func, value, expected",

@@ -1,7 +1,7 @@
 import pytest
 
 from dme.transformations.functions import uppercase
-from dme.transformations.registry import create_empty_registry, create_empty_registry, create_default_registry
+from dme.transformations.registry import create_empty_registry, create_default_registry
 
 
 class TestRegistry:

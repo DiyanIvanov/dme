@@ -31,7 +31,7 @@ class TransformationRegistry:
             raise ValueError(f"Name cannot be empty string")
 
         if not isinstance(func, Callable):
-            raise ValueError(f"Function {name} must be a callable")
+            raise TypeError(f"Function {name} must be a callable")
 
         self.transformations[name] = func
 

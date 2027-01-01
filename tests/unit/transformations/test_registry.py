@@ -38,7 +38,7 @@ class TestRegistry:
     def test_registering_non_callable(self):
         registry = create_empty_registry()
 
-        with pytest.raises(ValueError):
+        with pytest.raises(TypeError):
             registry.register("uppercase", "uppercase")
 
     def test_getting_non_existing_transformation(self):
